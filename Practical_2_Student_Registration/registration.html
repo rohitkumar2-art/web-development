@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Student Registration Form</h1>
+
+        <!-- Shown after the form is submitted (CSS only, demo form) -->
+        <p id="success" class="success">Form submitted successfully! (Demo only &ndash; no data is saved.)</p>
+
+        <form action="#success" method="get">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number"
+                   pattern="[0-9]{10}" title="Enter exactly 10 digits" required>
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+
+            <fieldset>
+                <legend>Gender</legend>
+                <label><input type="radio" name="gender" value="male" required> Male</label>
+                <label><input type="radio" name="gender" value="female"> Female</label>
+                <label><input type="radio" name="gender" value="other"> Other</label>
+            </fieldset>
+
+            <label for="course">Course</label>
+            <select id="course" name="course" required>
+                <option value="">-- Select a course --</option>
+                <option value="cse">B.Tech Computer Science &amp; Engineering</option>
+                <option value="it">B.Tech Information Technology</option>
+                <option value="ece">B.Tech Electronics &amp; Communication</option>
+                <option value="me">B.Tech Mechanical Engineering</option>
+                <option value="ce">B.Tech Civil Engineering</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <!-- Table of 3 students (EDIT the sample entries if needed) -->
+        <h2>Registered Students</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Student Name</th><th>Roll Number</th><th>Course</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Student One</td><td>ROLL001</td><td>B.Tech CSE</td></tr>
+                    <tr><td>Student Two</td><td>ROLL002</td><td>B.Tech IT</td></tr>
+                    <tr><td>Student Three</td><td>ROLL003</td><td>B.Tech ECE</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

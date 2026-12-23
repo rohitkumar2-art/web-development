@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit Kumar | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="#home" class="logo">Rohit<span>.</span></a>
+        <button type="button" id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+        <nav id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME -->
+        <section id="home" class="hero">
+            <div>
+                <p class="hello">Hello, I am</p>
+                <h1>Rohit Kumar</h1>
+                <p class="role">B.Tech CSE Student</p>
+                <p>I am learning web development and building projects with HTML, CSS and JavaScript.</p>
+                <button type="button" id="greetBtn" class="btn">Say Hello</button>
+                <p id="greeting" class="greeting" aria-live="polite"></p>
+            </div>
+            <!-- Profile photo: replace images/profile.jpg to change it -->
+            <img src="images/profile.jpg" alt="Profile photo of Rohit Kumar" class="photo">
+        </section>
+
+        <!-- ABOUT ME -->
+        <section id="about" class="reveal">
+            <h2>About Me</h2>
+            <p class="center">I am a Computer Science and Engineering student who likes learning
+               by building. I am currently improving my front-end development and problem-solving skills.</p>
+        </section>
+
+        <!-- EDUCATION (EDIT the text inside [ ]) -->
+        <section id="education" class="reveal">
+            <h2>Education</h2>
+            <div class="timeline">
+                <div class="item">
+                    <h3>B.Tech in Computer Science &amp; Engineering</h3>
+                    <p>[Your College Name] &middot; [Start Year &ndash; End Year] &middot; [CGPA]</p>
+                </div>
+                <div class="item">
+                    <h3>Class 12</h3>
+                    <p>[School Name], [Board] &middot; [Year] &middot; [Percentage]</p>
+                </div>
+                <div class="item">
+                    <h3>Class 10</h3>
+                    <p>[School Name], [Board] &middot; [Year] &middot; [Percentage]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS (keep only the skills you really know) -->
+        <section id="skills" class="reveal">
+            <h2>Technical Skills</h2>
+            <ul class="skills">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Git &amp; GitHub</li>
+                <li>VS Code</li>
+                <li>Responsive Design</li>
+            </ul>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="reveal">
+            <h2>Projects</h2>
+            <div class="projects">
+                <article class="card">
+                    <h3>Simple Calculator</h3>
+                    <p>Adds, subtracts, multiplies and divides two numbers with input checking.</p>
+                    <span>HTML &middot; CSS &middot; JavaScript</span>
+                </article>
+                <article class="card">
+                    <h3>Student Registration Form</h3>
+                    <p>A form with built-in validation and a table of students.</p>
+                    <span>HTML &middot; CSS</span>
+                </article>
+                <article class="card">
+                    <h3>College Webpage</h3>
+                    <p>A responsive college page with a navigation menu and course cards.</p>
+                    <span>HTML &middot; CSS</span>
+                </article>
+            </div>
+            <!-- EDIT: replace your-username -->
+            <p class="center">
+                <a class="btn" href="https://github.com/your-username/web-development-practicals"
+                   target="_blank" rel="noopener">View Code on GitHub</a>
+            </p>
+        </section>
+
+        <!-- CONTACT (EDIT these details) -->
+        <section id="contact" class="reveal">
+            <h2>Contact Me</h2>
+            <ul class="contact">
+                <li><strong>Email:</strong> <a href="mailto:your.email@example.com">your.email@example.com</a></li>
+                <li><strong>Phone:</strong> [Your Phone Number]</li>
+                <li><strong>Location:</strong> [Your City, State]</li>
+                <li><strong>GitHub:</strong> <a href="https://github.com/your-username" target="_blank" rel="noopener">github.com/your-username</a></li>
+                <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">linkedin.com/in/your-profile</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>&copy; <span id="year"></span> Rohit Kumar</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

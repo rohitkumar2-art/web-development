@@ -1,0 +1,146 @@
+/* Practical 5: Personal Portfolio */
+:root {
+    --primary: #6366f1;
+    --dark: #0f172a;
+    --panel: #1e293b;
+    --text: #e2e8f0;
+    --accent: #22d3ee;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.7;
+}
+a { color: var(--accent); }
+
+/* ---------- Navigation ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 14px 6%;
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid var(--panel);
+}
+.logo { font-size: 1.5rem; font-weight: 800; color: #fff; text-decoration: none; }
+.logo span { color: var(--accent); }
+nav a { color: var(--text); text-decoration: none; margin-left: 22px; transition: color 0.3s; }
+nav a:hover, nav a:focus { color: var(--accent); }
+.menu-btn { display: none; background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
+
+/* ---------- Sections ---------- */
+section { max-width: 1050px; margin: auto; padding: 70px 24px; scroll-margin-top: 60px; }
+h2 { text-align: center; font-size: 2rem; margin-bottom: 30px; font-family: Georgia, serif; }
+h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 8px auto 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+.center { text-align: center; max-width: 700px; margin: 0 auto; }
+
+/* ---------- Home ---------- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 85vh;
+    animation: fadeUp 0.9s ease;
+}
+.hello { color: var(--accent); }
+h1 { font-size: 3.2rem; line-height: 1.2; }
+.role { font-size: 1.4rem; color: #a5b4fc; margin-bottom: 10px; }
+.photo {
+    width: 280px;
+    height: 280px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--primary);
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.55);
+    animation: float 4s ease-in-out infinite;
+}
+.btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 28px;
+    font-size: 1rem;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.5); }
+.greeting { min-height: 1.7em; margin-top: 12px; color: var(--accent); font-weight: 600; }
+
+/* ---------- Education ---------- */
+.timeline { border-left: 3px solid var(--primary); padding-left: 20px; }
+.item { background: var(--panel); padding: 16px 20px; border-radius: 10px; margin-bottom: 16px; }
+
+/* ---------- Skills ---------- */
+.skills { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.skills li {
+    padding: 10px 22px;
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    background: var(--panel);
+    transition: background 0.3s, transform 0.3s;
+}
+.skills li:hover { background: var(--primary); transform: scale(1.08); }
+
+/* ---------- Projects ---------- */
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card {
+    background: var(--panel);
+    padding: 24px;
+    border-radius: 14px;
+    border-top: 4px solid var(--accent);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-8px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
+.card span { display: block; margin-top: 12px; font-size: 0.85rem; color: var(--accent); }
+
+/* ---------- Contact and footer ---------- */
+.contact { list-style: none; max-width: 520px; margin: auto; background: var(--panel); padding: 26px; border-radius: 14px; overflow-wrap: anywhere; }
+footer { text-align: center; padding: 22px; border-top: 1px solid var(--panel); color: #94a3b8; }
+
+/* ---------- Scroll animation (class added by script.js) ---------- */
+.reveal.hidden { opacity: 0; transform: translateY(30px); }
+.reveal { transition: opacity 0.7s ease, transform 0.7s ease; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float  { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 860px) {
+    .menu-btn { display: block; }
+    nav { display: none; width: 100%; }
+    nav.open { display: flex; flex-direction: column; }
+    nav a { margin: 0; padding: 10px 0; }
+    .hero { flex-direction: column-reverse; justify-content: center; text-align: center; padding-top: 40px; }
+    .projects { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+    h1 { font-size: 2.3rem; }
+    .photo { width: 210px; height: 210px; }
+    .projects { grid-template-columns: 1fr; }
+}
+
+/* Turn off motion for users who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+}
